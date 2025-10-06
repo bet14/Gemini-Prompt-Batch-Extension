@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Prompt Helper Pro",
+  "version": "1.0",
+  "description": "Auto submit prompt to Gemini with batch queue and timer",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
